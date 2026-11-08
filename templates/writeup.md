@@ -51,6 +51,7 @@ List the technical lessons and defensive mitigations that follow from the challe
 
 - [ ] Publication is allowed by the event/platform rules.
 - [ ] No active target, real credential, session cookie, private key, token, or personal identifier is exposed.
+- [ ] No private hostname, VPN detail, local filesystem path, or unrelated log is included.
 - [ ] Screenshots and terminal output have been reviewed for secrets.
 - [ ] Commands stay within the authorized challenge scope.
 - [ ] Artifacts are permitted to redistribute; hashes are not treated as redistribution permission.

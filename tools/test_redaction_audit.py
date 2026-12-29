@@ -43,6 +43,19 @@ class RedactionAuditTests(unittest.TestCase):
             self.assertIn("private-key-marker", rules)
             self.assertIn("aws-access-key-id", rules)
 
+    def test_detects_compound_aws_secret_access_key_assignment(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "aws-config.env"
+            secret = "x" * 40
+            source.write_text("AWS_SECRET_ACCESS_KEY=" + secret + "\\n", encoding="utf-8")
+            findings = scan_file(source, root)
+            self.assertEqual(
+                findings,
+                [Finding("aws-config.env", 1, "credential-assignment")],
+            )
+            self.assertNotIn(secret, repr(findings))
+
     def test_ignores_explicit_placeholders(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

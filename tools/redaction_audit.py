@@ -18,7 +18,7 @@ RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
         r"-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----"
     )),
     ("credential-assignment", re.compile(
-        r"""(?i)\b(?:password|passwd|api[_-]?key|access[_-]?token|secret)\b"""
+        r"""(?i)\b(?:[a-z0-9]+[_-])*(?:password|passwd|api[_-]?key|access[_-]?token|secret|token)(?:[_-][a-z0-9]+)*\b"""
         r"""\s*[:=]\s*["']?([A-Za-z0-9/+=._-]{12,})"""
     )),
 )
